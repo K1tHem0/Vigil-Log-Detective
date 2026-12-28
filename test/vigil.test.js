@@ -92,6 +92,10 @@ test('made-up facts are caught', () => {
   assert.throws(() => cleanReport({ headline: 'x', story: 'IP1 failed 65 times.' }, evidence), /made-up/);
   assert.throws(() => cleanReport({ headline: 'x', story: 'USER2 did it.' }, evidence), /made-up/);
   assert.throws(() => cleanReport({ story: 5 }, evidence));
+  // The AI can't play down a login that worked.
+  const report = cleanReport({ headline: 'Just an attempt', story: 'A break-in attempt happened.' }, evidence);
+  assert.match(report.headline, /got in/);
+  assert.equal(report.story, 'A suspected break-in happened.');
 });
 
 test('free text cannot be sent to the AI', () => {

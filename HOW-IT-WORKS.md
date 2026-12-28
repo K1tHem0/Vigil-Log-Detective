@@ -37,7 +37,7 @@ Guessing tries many passwords on one account. Spraying tries a few passwords on 
 It could miss some or invent them, and you couldn't say why. A rule gives the same answer every time and can point to the exact lines.
 
 **How do you stop the AI making things up?**
-Every number, time and label in its report has to appear in the evidence. If one doesn't, the server tries once more, then drops the report. The site shows a plain version written by code.
+Every number, time and label in its report has to appear in the evidence. If one doesn't, the server tries once more, then drops the report. The site shows a plain version written by code. The headline always comes from the rules, because in testing the AI called a break-in that worked an "attempt".
 
 **How did you handle privacy?**
 The log is read in the browser. The AI only gets counts, times and labels. The server also refuses anything that isn't in that exact shape.
