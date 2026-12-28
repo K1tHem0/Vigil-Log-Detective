@@ -45,6 +45,9 @@ function open(text, name, isSample) {
   $('source').textContent = `${isSample ? 'Made-up log: ' : ''}${name}. ${parsed.format}, ${parsed.lines.toLocaleString('en-US')} entries, ${when(log.stats.start)} to ${when(log.stats.end)}. ${parsed.note || ''}`;
   $('verdict').textContent = title;
   $('advice').textContent = advice;
+  // scene.js watches this and lights the window in the town.
+  const has = level => findings.some(f => f.severity === level);
+  $('town').dataset.alarm = has('high') ? 'in' : has('medium') ? 'tried' : 'quiet';
   $('stats').replaceChildren(...[['Failed tries', log.stats.failures], ['Logins', log.stats.logins], ['Names', log.stats.users], ['Addresses', log.stats.ips]].map(([label, n]) => {
     const pair = el('div');
     pair.append(el('dt', '', label), el('dd', '', n.toLocaleString('en-US')));
@@ -135,7 +138,7 @@ function drawTimeline() {
   const names = rest ? [...named, `${rest} others`] : named;
   const width = $('plot').clientWidth;
   if (!width) return;
-  const left = width < 560 ? 112 : 150, right = width - 24, laneHeight = 42, top = 14, bottom = top + names.length * laneHeight;
+  const left = width < 560 ? 118 : 162, right = width - 24, laneHeight = 42, top = 14, bottom = top + names.length * laneHeight;
 
   let start = f ? f.start : log.stats.start, end = f ? f.end : log.stats.end;
   $('range').textContent = when(start) === when(end) ? when(start) : `${when(start)} to ${when(end)}`;
@@ -150,7 +153,7 @@ function drawTimeline() {
 
   // Pick a tidy gap between time labels that leaves room to read them.
   const gaps = [1, 2, 5, 10, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 7200, 14400, 43200, 129600, 525600].map(m => m * 60e3);
-  const gap = gaps.find(g => (g / (end - start)) * (right - left) >= 78) || gaps[gaps.length - 1];
+  const gap = gaps.find(g => (g / (end - start)) * (right - left) >= 104) || gaps[gaps.length - 1];
   for (let t = Math.ceil(start / gap) * gap; t <= end; t += gap) {
     root.append(svg('line', { x1: x(t), x2: x(t), y1: top, y2: bottom }));
     const label = gap >= 864e5 ? when(t).slice(0, -6) : end - start > 864e5 ? when(t) : when(t).slice(-5);
@@ -158,11 +161,11 @@ function drawTimeline() {
   }
 
   // Marks that would overlap are joined into one bigger mark.
-  const bin = 14;
+  const bin = 18;
   names.forEach((name, lane) => {
     const y = top + lane * laneHeight + laneHeight / 2;
     root.append(svg('line', { x1: left, x2: right, y1: y, y2: y }));
-    const limit = width < 560 ? 13 : 18;
+    const limit = width < 560 ? 13 : 16;
     root.append(svg('text', { class: 'name', x: 14, y: y + 5 }, name.length > limit ? name.slice(0, limit - 1) + '…' : name));
     const marks = new Map();
     for (const e of log.events) {
@@ -179,7 +182,7 @@ function drawTimeline() {
       const cx = (x(m.first) + x(m.last)) / 2;
       const r = Math.min(5 + Math.sqrt(m.n) * 1.3, 15);
       const cls = `${m.ok ? 'good' : 'bad'}${inCase ? '' : ' dim'}`;
-      const shape = m.ok ? svg('path', { class: cls, d: `M${cx} ${y - r - 2}l${r + 2} ${r + 2}-${r + 2} ${r + 2}-${r + 2}-${r + 2}z` }) : svg('circle', { class: cls, cx, cy: y, r });
+      const shape = svg('text', { class: cls, x: cx, y: y + r * 0.86, style: `font-size:${r * 2.4}px`, 'text-anchor': 'middle' }, m.ok ? 'O' : 'X');
       const people = [...m.users];
       const who = people.slice(0, 3).join(', ') + (people.length > 3 ? ` and ${people.length - 3} more` : '');
       const time = when(m.first) === when(m.last) ? when(m.first) : `${when(m.first)} to ${when(m.last)}`;

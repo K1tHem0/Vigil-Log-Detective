@@ -11,6 +11,9 @@ Read this with the code open. The aim is that you could explain every part in an
 | `public/ai-shared.js` | Hides names, tells the AI what to do, and fact-checks it |
 | `public/ai.js` | Asks the server for the AI's report |
 | `public/app.js` | Draws the page and the timeline |
+| `public/scene.js` | Moves the town, the fog and the moon |
+| `public/ascii.js` | Draws grids of characters, quickly |
+| `public/art.js` | The pictures, already turned into characters |
 | `public/samples.js` | The made-up logs |
 | `src/worker.js` | Runs on Cloudflare and talks to the AI |
 | `test/vigil.test.js` | Checks that it all still works |

@@ -5,25 +5,14 @@
 <title>Vigil</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Drop in a login log and see who tried to break in, who managed it, and when.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Grenze+Gotisch:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
 <header>
-  <div class="words">
-    <h1>Vigil</h1>
-    <p>Drop in a login log. Find out who tried the door, and who got through it.</p>
-  </div>
-  <svg id="town" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="930" cy="78" r="46" fill="#dfe9e6"/><circle cx="914" cy="68" r="8" fill="#c3d3d1"/><circle cx="944" cy="92" r="12" fill="#c3d3d1"/>
-    <path fill="#28434f" d="M0 220V130l30-30 30 30v-16h40v-34l22-40 22 40v44h50l34-34 34 34v-24h12v24h40V84l16-58 16 58v40h60l30-28 30 28h46v-30l26-26 26 26v30h60V96h14v28h40l36-36 36 36h40V70l20-54 20 54v54h60l28-26 28 26h50v-30h12v30h60l30-34 30 34h90v96z"/>
-    <path fill="#16262f" d="M0 220v-58h40l28-28 28 28h36v-22h12v22h50v-40l24-34 24 34v40h60l30-26 30 26h70v-24h12v24h44v-52l22-48 22 48v52h54l34-32 34 32h80v-20h12v20h40v-36l26-36 26 36v36h70l26-24 26 24h40v-26h12v26h140v58z"/>
-    <g fill="#4f7480"><path d="M206 150h10v18h-10zM226 150h10v18h-10zM300 176h10v14h-10zM548 150h9v18h-9zM820 150h9v16h-9zM66 172h10v14H66zM960 178h10v14h-10z"/></g>
-    <g class="lit"><path fill="#ff3d55" d="M641 182q0-14 9-20 9 6 9 20v18h-18z"/><path fill="none" stroke="#16262f" stroke-width="2" d="M650 164v36M641 184h18"/></g>
-  </svg>
+  <h1>Vigil</h1>
+  <canvas id="town" aria-hidden="true"></canvas>
+  <p>Drop in a login log. Find out who tried the door, and who got through it.</p>
 </header>
 
 <main>
@@ -52,7 +41,7 @@
 
   <section class="band chart">
     <div class="row spread"><h2 id="range">Timeline</h2><button type="button" class="plain" id="whole">Show the whole log</button></div>
-    <p class="legend"><span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle class="bad" cx="8" cy="8" r="6"/></svg> Failed</span><span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="good" d="M8 1l7 7-7 7-7-7z"/></svg> Got in</span><span class="small">Bigger marks mean more tries. Pick a case to zoom in on it.</span></p>
+    <p class="legend"><span><b class="bad" aria-hidden="true">X</b> Failed</span><span><b class="good" aria-hidden="true">O</b> Got in</span><span class="small">Bigger marks mean more tries. Pick a case to zoom in on it.</span></p>
     <div id="plot"><svg id="timeline" role="img" aria-label="Logins over time, one row for each address"></svg><div id="tip" hidden></div></div>
   </section>
 
@@ -82,6 +71,7 @@
   <p>Made by k1them0.</p>
 </footer>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
