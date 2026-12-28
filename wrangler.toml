@@ -1,0 +1,14 @@
+name = "vigil"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+# The address the site goes on. Change this if you copy the project.
+routes = [{ pattern = "vigil.k1them0.me", custom_domain = true }]
+
+[assets]
+directory = "./public"
+
+[ai]
+binding = "AI"

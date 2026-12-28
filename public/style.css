@@ -1,0 +1,91 @@
+:root{color-scheme:dark;--ink:#0e0b12;--panel:#17121c;--line:#43374c;--bone:#eee4e2;--ash:#c2b3bb;--bad:#e8485c;--good:#22a5cb;--fog:#4d7381}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--bone);font:18px/1.5 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2,h3{font-family:"Grenze Gotisch","Old English Text MT",serif;font-weight:700}
+h1{font-size:clamp(64px,10vw,112px);line-height:.85}
+h2{font-size:34px;line-height:1.1}
+h3{font-size:25px;line-height:1.15}
+[hidden]{display:none!important}
+.small{font-size:16px;color:var(--ash)}
+.band{padding:clamp(24px,3.5vw,44px) max(18px,calc((100vw - 1180px)/2),4vw)}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.spread{justify-content:space-between}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button,.button{display:inline-block;font:700 17px/1.2 "Alegreya Sans","Segoe UI",sans-serif;min-height:46px;padding:12px 20px;border:2px solid #c22c42;border-radius:2px;background:#c22c42;color:#fff;cursor:pointer}
+button:hover,.button:hover{background:#9f1f33}
+button:disabled{opacity:.6;cursor:default}
+button.plain{background:none;border-color:#83707f;color:var(--bone)}
+button.plain:hover,button[aria-pressed=true]{background:#3a2d43}
+
+/* a foggy street with one red window */
+header{position:relative;background:linear-gradient(#0f1c25,#55808d);height:clamp(300px,36vw,400px);overflow:hidden}
+.words{position:relative;z-index:1;padding:36px max(18px,calc((100vw - 1180px)/2),4vw)}
+.words p{font-size:22px;line-height:1.3;max-width:26ch;margin-top:14px}
+#town{position:absolute;inset:auto 0 0;width:100%;height:68%}
+.lit{animation:lamp 5s ease-in-out infinite alternate}
+@keyframes lamp{55%{opacity:1}65%{opacity:.75}72%{opacity:1}}
+
+.open{background:#16262f}
+#drop{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:18px 0 14px;padding:20px;border:2px dashed #7d9ea9;border-radius:2px}
+#drop.over{background:#28434f}
+#drop p{flex:1 1 300px}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+#file:focus-visible+p{outline:3px solid #fff}
+summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:700}
+label{font-weight:700}
+textarea{display:block;width:100%;font:16px/1.4 Consolas,Menlo,monospace;color:var(--bone);background:#0c151a;border:2px solid #7d9ea9;border-radius:2px;padding:10px;margin:6px 0 12px;resize:vertical}
+#problem:not(:empty){margin-top:14px;padding:14px 18px;background:var(--bone);color:#3a0810;font-weight:700}
+
+.verdict h2{font-size:clamp(38px,5.5vw,60px);line-height:1;margin:6px 0 10px}
+.verdict{padding-bottom:20px}
+#stats{display:flex;flex-wrap:wrap;gap:14px 44px;margin:26px 0 0}
+#stats div{display:flex;flex-direction:column-reverse}
+dt{color:var(--ash);font-size:16px}
+dd{margin:0;font-size:32px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+
+.chart{padding-block:20px 32px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:10px 0 14px}
+.legend svg{vertical-align:-2px}
+#plot{position:relative;background:var(--panel);border-radius:2px;padding:10px 0}
+#timeline{display:block;width:100%}
+#timeline text{fill:var(--ash);font:15px "Alegreya Sans","Segoe UI",sans-serif}
+#timeline .name{fill:var(--bone)}
+#timeline line{stroke:#352b3d}
+.bad{fill:var(--bad)}.good{fill:var(--good)}
+#timeline .bad,#timeline .good{stroke:var(--panel);stroke-width:2}
+.dim{opacity:.35}
+#tip{position:absolute;pointer-events:none;background:var(--bone);color:#1b1220;padding:8px 12px;border-radius:2px;font-size:16px;line-height:1.35;max-width:240px;z-index:2}
+
+.cases{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px clamp(28px,4vw,56px);background:#17121c}
+#cases{list-style:none;margin:18px 0 0;padding:0}
+#cases li{border-top:1px solid var(--line);padding:18px 0 20px}
+#cases li.on{background:#241b2b;box-shadow:-18px 0 0 #241b2b,18px 0 0 #241b2b}
+#cases p{margin-top:6px;overflow-wrap:anywhere}
+#cases ul{margin:8px 0 0;padding-left:20px}
+#cases .row{margin-top:14px}
+.tag{display:inline-block;font-size:15px;font-weight:700;padding:2px 10px;border-radius:2px;margin-bottom:8px}
+.high{background:#c22c42;color:#fff}.medium{background:#eee4e2;color:#1b1220}.low{border:1px solid #83707f;padding:1px 9px}
+.report{background:#e9dfda;color:#1f151b;padding:26px;border-radius:2px;margin-bottom:36px}
+.report .small{color:#4b3a43}
+.report>*+*{margin-top:14px}
+#report p+p{margin-top:10px}
+#report{overflow-wrap:anywhere}
+#report .headline{font-weight:700;font-size:20px;line-height:1.3}
+.report :focus-visible{outline-color:#1f151b}
+.scroll{overflow:auto;max-height:440px;margin-top:12px}
+th{position:sticky;top:0;background:#17121c}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--ash);font-weight:400}
+th,td{padding:7px 14px 7px 0;border-bottom:1px solid #332a3a;white-space:nowrap}
+td.yes{font-weight:700}
+footer{font-size:16px;background:#0e0b12}
+footer p{max-width:75ch}footer p+p{margin-top:8px}
+
+@media(max-width:760px){
+  .cases{grid-template-columns:minmax(0,1fr)}
+  .words p{font-size:20px}
+  table{font-size:15px}
+  th,td{padding-right:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
