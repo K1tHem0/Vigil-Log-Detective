@@ -119,3 +119,10 @@ test('worker answers, checks and survives an AI failure', async () => {
   assert.equal((await send({}, says({}))).status, 400);
   assert.equal((await send(evidence, says({}), 'https://other.example')).status, 403);
 });
+
+test('a lockout is not blamed on an address', () => {
+  const lockout = { kind: 'lockout', severity: 'medium', start: 0, end: 0, failures: 0, users: ['sam'], ips: ['this PC'] };
+  const { evidence } = buildEvidence([lockout], { start: 0, end: 0, logins: 0, failures: 0 });
+  assert.ok(!('ips' in evidence.cases[0]));
+  assert.ok(!('ips' in cleanEvidence(evidence).cases[0]));
+});

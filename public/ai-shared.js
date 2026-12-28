@@ -11,7 +11,7 @@ export const SCHEMA = {
 
 export const INSTRUCTIONS = `You write short incident reports for a manager who isn't technical.
 
-The user turn is a JSON object with facts from a login log. Names and addresses have been replaced with labels such as USER1 and IP1. The facts were worked out by fixed rules and are correct. Kinds: break-in (wrong passwords, then a login that worked, from a new address), spray (one address tried many names), guessing (one address tried many passwords), many-places (one name tried from many addresses), forgetful (failures then a login from the person's usual address, probably innocent), unusual (a correct login that doesn't fit the person's habits), admin (an admin account used directly), lockout (Windows locked an account).
+The user turn is a JSON object with facts from a login log. Names and addresses have been replaced with labels such as USER1 and IP1. The facts were worked out by fixed rules and are correct. Kinds: break-in (wrong passwords, then a login that worked, from a new address), spray (one address tried many names), guessing (one address tried many passwords), many-places (one name tried from many addresses), forgetful (failures then a login from the person's usual address, probably innocent), unusual (a correct login that doesn't fit the person's habits), admin (an admin account used directly), lockout (Windows locked the account by itself after too many wrong passwords, so nobody did it on purpose).
 
 story: 3 to 5 plain sentences. Start with the most serious case. Say what happened in time order, what it probably means, and what isn't certain.
 
@@ -43,7 +43,8 @@ export function buildEvidence(findings, stats) {
     cases: findings.slice(0, MAX_CASES).map(f => ({
       kind: f.kind, severity: f.severity, from: when(f.start), to: when(f.end), failures: f.failures,
       users: f.users.slice(0, 3).map(u => label(u, 'USER')), user_count: f.users.length,
-      ips: f.ips.slice(0, 3).map(i => label(i, 'IP')), ip_count: f.ips.length,
+      // Windows does the locking, so there's no attacker's address to pass on.
+      ...(f.kind === 'lockout' ? {} : { ips: f.ips.slice(0, 3).map(i => label(i, 'IP')), ip_count: f.ips.length }),
       ...(f.kind === 'break-in' ? { got_in_as: label(f.victim, 'USER'), got_in_at: when(f.gotIn) } : {}),
     })),
   };
@@ -63,7 +64,8 @@ export function cleanEvidence(raw) {
   const cases = raw.cases.slice(0, MAX_CASES).filter(c => c && Object.hasOwn(KINDS, c.kind) && time(c.from) && time(c.to)).map(c => ({
     kind: c.kind, severity: ['high', 'medium', 'low'].includes(c.severity) ? c.severity : 'low',
     from: c.from, to: c.to, failures: count(c.failures),
-    users: names(c.users, USER), user_count: count(c.user_count), ips: names(c.ips, IP), ip_count: count(c.ip_count),
+    users: names(c.users, USER), user_count: count(c.user_count),
+    ...(c.kind === 'lockout' ? {} : { ips: names(c.ips, IP), ip_count: count(c.ip_count) }),
     ...(USER.test(c.got_in_as) && time(c.got_in_at) ? { got_in_as: c.got_in_as, got_in_at: c.got_in_at } : {}),
   }));
   if (!cases.length || !time(raw.log.from) || !time(raw.log.to)) return null;
