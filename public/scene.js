@@ -10,9 +10,10 @@ const small = () => innerWidth < 640;
 function town(canvas) {
   const width = document.documentElement.clientWidth, art = ART.town, name = small() ? ART.titleSmall : ART.title;
   const cell = small() ? width / 72 : Math.max(7, width / art.cols);
-  const cols = Math.ceil(width / cell), sky = small() ? 14 : 9, rows = sky + art.rows;
+  const cols = Math.ceil(width / cell), shift = Math.floor((art.cols - cols) / 2), left = Math.round(Math.max(18, (width - 1180) / 2, width * 0.04) / cell);
+  // On middling screens the title would cover the house with the lit window, so add more sky.
+  const over = left + name.cols + 2 > 109 - shift, sky = small() ? 14 : over ? Math.max(9, name.rows - 6) : 9, rows = sky + art.rows;
   const grid = new Grid(canvas, cols, rows, cols * cell);
-  const shift = Math.floor((art.cols - cols) / 2), left = Math.round(Math.max(18, (width - 1180) / 2, width * 0.04) / cell);
   const moon = { c: Math.round(cols * (small() ? 0.76 : 0.72)), r: small() ? 19 : 13, size: small() ? 6 : 9 };
   let open = 1, lookC = 0, lookR = 0;
   return { grid, draw(t) {
